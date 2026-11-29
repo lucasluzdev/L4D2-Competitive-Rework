@@ -16,18 +16,18 @@
 // GAMEMODE, MAP_DESCRIPTION, START_MAP_NAME, END_MAP_NAME
 
 // CAMPAIGN MAPS
-CAMPAIGN, No Mercy, c8m1_apartment, c8m5_rooftop
-CAMPAIGN, Crash Course, c9m1_alleys, c9m2_lots
-CAMPAIGN, Death Toll, c10m1_caves, c10m5_houseboat
-CAMPAIGN, Dead Air, c11m1_greenhouse, c11m5_runway
-CAMPAIGN, Blood Harvest, c12m1_hilltop, c12m5_cornfield
-CAMPAIGN, The Sacrifice, c7m1_docks, c7m3_port
 CAMPAIGN, Dead Center, c1m1_hotel, c1m4_atrium
-CAMPAIGN, The Passing, c6m1_riverbank, c6m3_port
 CAMPAIGN, Dark Carnival, c2m1_highway, c2m5_concert
-CAMPAIGN, Swamp Fever, c3m1_plankcountry, c3m4_plantation
 CAMPAIGN, Hard Rain, c4m1_milltown_a, c4m5_milltown_escape
 CAMPAIGN, The Parish, c5m1_waterfront, c5m5_bridge
+CAMPAIGN, No Mercy, c8m1_apartment, c8m5_rooftop
+CAMPAIGN, Death Toll, c10m1_caves, c10m5_houseboat
+CAMPAIGN, Dead Air, c11m1_greenhouse, c11m5_runway
+CAMPAIGN, The Sacrifice, c7m1_docks, c7m3_port
+CAMPAIGN, The Passing, c6m1_riverbank, c6m3_port
+CAMPAIGN, Swamp Fever, c3m1_plankcountry, c3m4_plantation
+CAMPAIGN, Crash Course, c9m1_alleys, c9m2_lots
+CAMPAIGN, Blood Harvest, c12m1_hilltop, c12m5_cornfield
 CAMPAIGN, Cold Stream, c13m1_alpinecreek, c13m4_cutthroatcreek
 CAMPAIGN, The Last Stand, c14m1_junkyard, c14m2_lighthouse
 

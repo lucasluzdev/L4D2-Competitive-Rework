@@ -1,0 +1,344 @@
+"Phrases"
+{
+	// =================================================
+	// l4d2_mix (L4D2 Mix Manager)
+	// Cores: evitar {blue} e {red} na mesma mensagem (colors.inc).
+	// =================================================
+
+	"MixTag"
+	{
+		"en"		"{green}[Mix]{default}"
+		"pt"		"{green}[Mix]{default}"
+		"es"		"{green}[Mix]{default}"
+	}
+
+	// ---------- Inicio / parada ----------
+
+	"UnavailableOneVsOne"
+	{
+		"en"		"Mix is not available in 1v1."
+		"pt"		"O mix não está disponível no 1v1."
+		"es"		"El mix no está disponible en 1v1."
+	}
+
+	"AlreadyStarted"
+	{
+		"en"		"A mix is already in progress."
+		"pt"		"Já existe um mix em andamento."
+		"es"		"Ya hay un mix en curso."
+	}
+
+	"NotAllowedLive"
+	{
+		"en"		"A mix can only be started before the game goes live."
+		"pt"		"O mix só pode ser iniciado antes de a partida começar."
+		"es"		"El mix solo se puede iniciar antes de que empiece la partida."
+	}
+
+	"MixVoteInProgress"
+	{
+		"en"		"A mix vote is already in progress."
+		"pt"		"Já existe uma votação de mix em andamento."
+		"es"		"Ya hay una votación de mix en curso."
+	}
+
+	"JoinTeams"
+	{
+		"en"		"All slots must be filled (survivors and infected) to start a mix."
+		"pt"		"Todas as vagas (sobreviventes e infectados) precisam estar preenchidas para iniciar o mix."
+		"es"		"Todos los puestos (supervivientes e infectados) deben estar ocupados para iniciar el mix."
+	}
+
+	"SpectatorCannotStart"
+	{
+		"en"		"Spectators cannot start a mix."
+		"pt"		"Espectadores não podem iniciar um mix."
+		"es"		"Los espectadores no pueden iniciar un mix."
+	}
+
+	"StartedByAdmin"
+	{
+		"#format"	"{1:N}"
+		"en"		"Admin {olive}{1}{default} started a mix!"
+		"pt"		"O admin {olive}{1}{default} iniciou um mix!"
+		"es"		"¡El admin {olive}{1}{default} inició un mix!"
+	}
+
+	"StartedByVote"
+	{
+		"en"		"The mix has started!"
+		"pt"		"O mix começou!"
+		"es"		"¡El mix ha comenzado!"
+	}
+
+	"StoppedByAdmin"
+	{
+		"#format"	"{1:N}"
+		"en"		"Admin {olive}{1}{default} stopped the mix."
+		"pt"		"O admin {olive}{1}{default} cancelou o mix."
+		"es"		"El admin {olive}{1}{default} canceló el mix."
+	}
+
+	"NotStarted"
+	{
+		"en"		"There is no mix in progress."
+		"pt"		"Não há nenhum mix em andamento."
+		"es"		"No hay ningún mix en curso."
+	}
+
+	"VoteCast"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}{1}{default} voted to start a mix."
+		"pt"		"{olive}{1}{default} votou para iniciar um mix."
+		"es"		"{olive}{1}{default} votó para iniciar un mix."
+	}
+
+	"VoteProgress"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"{olive}{1}{default} wants a mix. {green}{2}{default} more vote(s) needed: type {green}!mix{default}."
+		"pt"		"{olive}{1}{default} quer um mix. Faltam {green}{2}{default} voto(s): digite {green}!mix{default}."
+		"es"		"{olive}{1}{default} quiere un mix. Faltan {green}{2}{default} voto(s): escribe {green}!mix{default}."
+	}
+
+	"AlreadyVoted"
+	{
+		"en"		"You have already voted to start a mix."
+		"pt"		"Você já votou para iniciar o mix."
+		"es"		"Ya votaste para iniciar el mix."
+	}
+
+	// ---------- Capitaes por nome / votacao de proposta ----------
+
+	"SameCaptainTwice"
+	{
+		"en"		"The same player cannot be both captains."
+		"pt"		"O mesmo jogador não pode ser os dois capitães."
+		"es"		"El mismo jugador no puede ser ambos capitanes."
+	}
+
+	"CaptainNotPlaying"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}{1}{default} is not on survivors or infected."
+		"pt"		"{olive}{1}{default} não está nos sobreviventes nem nos infectados."
+		"es"		"{olive}{1}{default} no está en supervivientes ni en infectados."
+	}
+
+	"CaptainVoteTitle"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"Start a mix? Captains: {1} (survivors) and {2} (infected)"
+		"pt"		"Iniciar mix? Capitães: {1} (sobreviventes) e {2} (infectados)"
+		"es"		"¿Iniciar mix? Capitanes: {1} (supervivientes) y {2} (infectados)"
+	}
+
+	"CaptainVotePass"
+	{
+		"en"		"Starting the mix..."
+		"pt"		"Iniciando o mix..."
+		"es"		"Iniciando el mix..."
+	}
+
+	"CaptainVoteProposed"
+	{
+		"#format"	"{1:N},{2:N},{3:N}"
+		"en"		"{olive}{1}{default} proposed a mix with captains {green}{2}{default} and {green}{3}{default}. Vote with F1 / F2."
+		"pt"		"{olive}{1}{default} propôs um mix com os capitães {green}{2}{default} e {green}{3}{default}. Vote com F1 / F2."
+		"es"		"{olive}{1}{default} propuso un mix con los capitanes {green}{2}{default} y {green}{3}{default}. Vota con F1 / F2."
+	}
+
+	"CaptainVoteFailed"
+	{
+		"en"		"The mix vote did not pass."
+		"pt"		"A votação do mix não passou."
+		"es"		"La votación del mix no fue aprobada."
+	}
+
+	"CaptainVotePlayerLeft"
+	{
+		"en"		"A captain left or a slot is empty, the mix was cancelled."
+		"pt"		"Um capitão saiu ou há vaga vazia, o mix foi cancelado."
+		"es"		"Un capitán salió o hay un puesto vacío, el mix fue cancelado."
+	}
+
+	// ---------- Abandono ----------
+
+	"PlayerLeft"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}{1}{default} left during the mix, the mix was cancelled."
+		"pt"		"{olive}{1}{default} saiu durante o mix, o mix foi cancelado."
+		"es"		"{olive}{1}{default} salió durante el mix, el mix fue cancelado."
+	}
+
+	"PlayerLeftWarning"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"{olive}{1}{default} left during the mix, the mix was cancelled. Next time: {green}{2}{default} min ban."
+		"pt"		"{olive}{1}{default} saiu durante o mix, o mix foi cancelado. Na próxima vez: ban de {green}{2}{default} min."
+		"es"		"{olive}{1}{default} salió durante el mix, el mix fue cancelado. La próxima vez: ban de {green}{2}{default} min."
+	}
+
+	"PlayerLeftBan"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"{olive}{1}{default} abandoned a mix again and was banned for {green}{2}{default} min."
+		"pt"		"{olive}{1}{default} abandonou um mix de novo e foi banido por {green}{2}{default} min."
+		"es"		"{olive}{1}{default} abandonó un mix otra vez y fue baneado por {green}{2}{default} min."
+	}
+
+	// ---------- Escolha de capitaes e times ----------
+
+	"MenuPickFirstCaptain"
+	{
+		"en"		"Mix: vote for the FIRST captain"
+		"pt"		"Mix: vote no PRIMEIRO capitão"
+		"es"		"Mix: vota por el PRIMER capitán"
+	}
+
+	"MenuPickSecondCaptain"
+	{
+		"en"		"Mix: vote for the SECOND captain"
+		"pt"		"Mix: vote no SEGUNDO capitão"
+		"es"		"Mix: vota por el SEGUNDO capitán"
+	}
+
+	"MenuPickTeamMembers"
+	{
+		"en"		"Mix: pick a player for your team"
+		"pt"		"Mix: escolha um jogador para o seu time"
+		"es"		"Mix: elige un jugador para tu equipo"
+	}
+
+	"CaptainVoteCast"
+	{
+		"#format"	"{1:N},{2:N}"
+		"en"		"{olive}{1}{default} voted for {green}{2}{default}."
+		"pt"		"{olive}{1}{default} votou em {green}{2}{default}."
+		"es"		"{olive}{1}{default} votó por {green}{2}{default}."
+	}
+
+	"FirstCaptain"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"First captain (survivors): {olive}{1}{default} with {green}{2}{default} vote(s)."
+		"pt"		"Primeiro capitão (sobreviventes): {olive}{1}{default} com {green}{2}{default} voto(s)."
+		"es"		"Primer capitán (supervivientes): {olive}{1}{default} con {green}{2}{default} voto(s)."
+	}
+
+	"FirstCaptainNoVotes"
+	{
+		"#format"	"{1:N}"
+		"en"		"First captain (survivors): {olive}{1}{default}."
+		"pt"		"Primeiro capitão (sobreviventes): {olive}{1}{default}."
+		"es"		"Primer capitán (supervivientes): {olive}{1}{default}."
+	}
+
+	"SecondCaptain"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"Second captain (infected): {olive}{1}{default} with {green}{2}{default} vote(s)."
+		"pt"		"Segundo capitão (infectados): {olive}{1}{default} com {green}{2}{default} voto(s)."
+		"es"		"Segundo capitán (infectados): {olive}{1}{default} con {green}{2}{default} voto(s)."
+	}
+
+	"SecondCaptainNoVotes"
+	{
+		"#format"	"{1:N}"
+		"en"		"Second captain (infected): {olive}{1}{default}."
+		"pt"		"Segundo capitão (infectados): {olive}{1}{default}."
+		"es"		"Segundo capitán (infectados): {olive}{1}{default}."
+	}
+
+	"FirstCaptainNotFound"
+	{
+		"en"		"No first captain was chosen, the mix was cancelled."
+		"pt"		"Nenhum primeiro capitão foi escolhido, o mix foi cancelado."
+		"es"		"No se eligió el primer capitán, el mix fue cancelado."
+	}
+
+	"SecondCaptainNotFound"
+	{
+		"en"		"No second captain was chosen, the mix was cancelled."
+		"pt"		"Nenhum segundo capitão foi escolhido, o mix foi cancelado."
+		"es"		"No se eligió el segundo capitán, el mix fue cancelado."
+	}
+
+	"PickedSurvivors"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}{1}{default} joined the survivors."
+		"pt"		"{olive}{1}{default} entrou nos sobreviventes."
+		"es"		"{olive}{1}{default} se unió a los supervivientes."
+	}
+
+	"PickedInfected"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}{1}{default} joined the infected."
+		"pt"		"{olive}{1}{default} entrou nos infectados."
+		"es"		"{olive}{1}{default} se unió a los infectados."
+	}
+
+	"NoSpectators"
+	{
+		"en"		"No players left to pick, the mix was cancelled."
+		"pt"		"Não há mais jogadores para escolher, o mix foi cancelado."
+		"es"		"No quedan jugadores para elegir, el mix fue cancelado."
+	}
+
+	"CaptainNotFound"
+	{
+		"en"		"A captain left the server, the mix was cancelled."
+		"pt"		"Um capitão saiu do servidor, o mix foi cancelado."
+		"es"		"Un capitán salió del servidor, el mix fue cancelado."
+	}
+
+	"CaptainWrongTeam"
+	{
+		"#format"	"{1:N}"
+		"en"		"Captain {olive}{1}{default} is on the wrong team, the mix was cancelled."
+		"pt"		"O capitão {olive}{1}{default} está no time errado, o mix foi cancelado."
+		"es"		"El capitán {olive}{1}{default} está en el equipo equivocado, el mix fue cancelado."
+	}
+
+	"PickedMemberNotFound"
+	{
+		"en"		"The picked player was not found, the mix was cancelled."
+		"pt"		"O jogador escolhido não foi encontrado, o mix foi cancelado."
+		"es"		"No se encontró al jugador elegido, el mix fue cancelado."
+	}
+
+	"TeamsPicked"
+	{
+		"en"		"Teams are set, let the mix begin!"
+		"pt"		"Os times estão definidos, que comece o mix!"
+		"es"		"¡Los equipos están listos, que comience el mix!"
+	}
+
+	// ---------- Troca de time / kickspecs ----------
+
+	"JoinWithoutPick"
+	{
+		"en"		"You cannot join a team without being picked."
+		"pt"		"Você não pode entrar em um time sem ter sido escolhido."
+		"es"		"No puedes unirte a un equipo sin haber sido elegido."
+	}
+
+	"KickSpecsDuringMix"
+	{
+		"en"		"You cannot kick spectators during a mix."
+		"pt"		"Não é possível expulsar espectadores durante o mix."
+		"es"		"No se puede expulsar a los espectadores durante un mix."
+	}
+
+	"KickSpecsCooldown"
+	{
+		"#format"	"{1:d}"
+		"en"		"Wait {green}{1}{default} s after the mix to kick spectators."
+		"pt"		"Aguarde {green}{1}{default} s depois do mix para expulsar espectadores."
+		"es"		"Espera {green}{1}{default} s después del mix para expulsar espectadores."
+	}
+}

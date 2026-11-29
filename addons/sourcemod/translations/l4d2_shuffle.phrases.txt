@@ -1,0 +1,253 @@
+"Phrases"
+{
+	// =================================================
+	// l4d2_shuffle (!shuffle / !sort / niveis)
+	// Cores: evitar {blue} e {red} na mesma mensagem (colors.inc).
+	// =================================================
+
+	"Tag"
+	{
+		"en"		"{green}[Teams]{default}"
+		"pt"		"{green}[Times]{default}"
+		"es"		"{green}[Equipos]{default}"
+	}
+
+	// ---------- Condicoes ----------
+
+	"NotOneVsOne"
+	{
+		"en"		"Not available in 1v1."
+		"pt"		"Não disponível no 1v1."
+		"es"		"No disponible en 1v1."
+	}
+
+	"GameStarted"
+	{
+		"en"		"Teams can only be reorganized before the game starts (first ready-up, score 0 x 0)."
+		"pt"		"Os times só podem ser reorganizados antes de a partida começar (primeiro readyup, placar 0 x 0)."
+		"es"		"Los equipos solo se pueden reorganizar antes de que empiece la partida (primer ready-up, marcador 0 x 0)."
+	}
+
+	"MixInProgress"
+	{
+		"en"		"A mix is in progress."
+		"pt"		"Há um mix em andamento."
+		"es"		"Hay un mix en curso."
+	}
+
+	"Applying"
+	{
+		"en"		"The teams are already being reorganized."
+		"pt"		"Os times já estão sendo reorganizados."
+		"es"		"Los equipos ya se están reorganizando."
+	}
+
+	"TeamsNotFull"
+	{
+		"#format"	"{1:d},{2:d}"
+		"en"		"Both teams must be full of players ({green}{1}{default} survivors and {green}{2}{default} infected)."
+		"pt"		"Os dois times precisam estar completos ({green}{1}{default} sobreviventes e {green}{2}{default} infectados)."
+		"es"		"Ambos equipos deben estar completos ({green}{1}{default} supervivientes y {green}{2}{default} infectados)."
+	}
+
+	"SpectatorCannot"
+	{
+		"en"		"Spectators cannot start or vote for this."
+		"pt"		"Espectadores não podem iniciar nem votar nisso."
+		"es"		"Los espectadores no pueden iniciar ni votar esto."
+	}
+
+	// ---------- Votacao ----------
+
+	"VoteInProgress"
+	{
+		"en"		"A vote is already in progress."
+		"pt"		"Já existe uma votação em andamento."
+		"es"		"Ya hay una votación en curso."
+	}
+
+	"VoteWait"
+	{
+		"#format"	"{1:d}"
+		"en"		"Wait {green}{1}{default} s to start a new vote."
+		"pt"		"Aguarde {green}{1}{default} s para abrir outra votação."
+		"es"		"Espera {green}{1}{default} s para iniciar otra votación."
+	}
+
+	"VoteTitleShuffle"
+	{
+		"en"		"Shuffle the teams randomly?"
+		"pt"		"Embaralhar os times de forma aleatória?"
+		"es"		"¿Mezclar los equipos al azar?"
+	}
+
+	"VoteTitleSort"
+	{
+		"en"		"Balance the teams by player level?"
+		"pt"		"Equilibrar os times pelo nível dos jogadores?"
+		"es"		"¿Equilibrar los equipos por el nivel de los jugadores?"
+	}
+
+	"VoteStartedShuffle"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}{1}{default} started a vote to {green}shuffle{default} the teams. Vote with F1 / F2."
+		"pt"		"{olive}{1}{default} abriu uma votação para {green}embaralhar{default} os times. Vote com F1 / F2."
+		"es"		"{olive}{1}{default} inició una votación para {green}mezclar{default} los equipos. Vota con F1 / F2."
+	}
+
+	"VoteStartedSort"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}{1}{default} started a vote to {green}balance{default} the teams by level. Vote with F1 / F2."
+		"pt"		"{olive}{1}{default} abriu uma votação para {green}equilibrar{default} os times por nível. Vote com F1 / F2."
+		"es"		"{olive}{1}{default} inició una votación para {green}equilibrar{default} los equipos por nivel. Vota con F1 / F2."
+	}
+
+	"VotePassed"
+	{
+		"en"		"Reorganizing the teams..."
+		"pt"		"Reorganizando os times..."
+		"es"		"Reorganizando los equipos..."
+	}
+
+	"VoteConditionsChanged"
+	{
+		"en"		"The vote passed, but the teams or the game changed. Nothing was done."
+		"pt"		"A votação passou, mas os times ou a partida mudaram. Nada foi feito."
+		"es"		"La votación pasó, pero los equipos o la partida cambiaron. No se hizo nada."
+	}
+
+	// ---------- Resultado ----------
+
+	"ForcedShuffle"
+	{
+		"#format"	"{1:N}"
+		"en"		"Admin {olive}{1}{default} shuffled the teams."
+		"pt"		"O admin {olive}{1}{default} embaralhou os times."
+		"es"		"El admin {olive}{1}{default} mezcló los equipos."
+	}
+
+	"ForcedSort"
+	{
+		"#format"	"{1:N}"
+		"en"		"Admin {olive}{1}{default} balanced the teams by level."
+		"pt"		"O admin {olive}{1}{default} equilibrou os times por nível."
+		"es"		"El admin {olive}{1}{default} equilibró los equipos por nivel."
+	}
+
+	"ShuffleDone"
+	{
+		"en"		"Teams shuffled!"
+		"pt"		"Times embaralhados!"
+		"es"		"¡Equipos mezclados!"
+	}
+
+	"SortDone"
+	{
+		"#format"	"{1:d}"
+		"en"		"Teams balanced by level! Level difference between teams: {green}{1}{default}."
+		"pt"		"Times equilibrados por nível! Diferença de nível entre os times: {green}{1}{default}."
+		"es"		"¡Equipos equilibrados por nivel! Diferencia de nivel entre equipos: {green}{1}{default}."
+	}
+
+	"AlreadyBalanced"
+	{
+		"#format"	"{1:d}"
+		"en"		"The teams are already as balanced as possible (difference: {green}{1}{default}). Nothing changed."
+		"pt"		"Os times já estão o mais equilibrados possível (diferença: {green}{1}{default}). Nada mudou."
+		"es"		"Los equipos ya están lo más equilibrados posible (diferencia: {green}{1}{default}). Nada cambió."
+	}
+
+	"ApplyFailed"
+	{
+		"en"		"Some players could not be moved. Check the teams (admin: !swapto)."
+		"pt"		"Alguns jogadores não puderam ser movidos. Confira os times (admin: !swapto)."
+		"es"		"Algunos jugadores no pudieron ser movidos. Revisa los equipos (admin: !swapto)."
+	}
+
+	"NewSurvivors"
+	{
+		"#format"	"{1:s}"
+		"en"		"Survivors: {olive}{1}"
+		"pt"		"Sobreviventes: {olive}{1}"
+		"es"		"Supervivientes: {olive}{1}"
+	}
+
+	"NewInfected"
+	{
+		"#format"	"{1:s}"
+		"en"		"Infected: {olive}{1}"
+		"pt"		"Infectados: {olive}{1}"
+		"es"		"Infectados: {olive}{1}"
+	}
+
+	// ---------- Niveis (admin) ----------
+
+	"SetLevelUsage"
+	{
+		"en"		"Usage: !setlevel <player> <1-5>"
+		"pt"		"Uso: !setlevel <jogador> <1-5>"
+		"es"		"Uso: !setlevel <jugador> <1-5>"
+	}
+
+	"SetLevelFailed"
+	{
+		"en"		"Could not save the level (SteamID or file error)."
+		"pt"		"Não foi possível salvar o nível (erro de SteamID ou do arquivo)."
+		"es"		"No se pudo guardar el nivel (error de SteamID o del archivo)."
+	}
+
+	"SetLevelDone"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"Level of {olive}{1}{default} set to {green}{2}{default}."
+		"pt"		"Nível de {olive}{1}{default} definido como {green}{2}{default}."
+		"es"		"Nivel de {olive}{1}{default} definido en {green}{2}{default}."
+	}
+
+	"LevelsSurvivors"
+	{
+		"en"		"Survivors:"
+		"pt"		"Sobreviventes:"
+		"es"		"Supervivientes:"
+	}
+
+	"LevelsInfected"
+	{
+		"en"		"Infected:"
+		"pt"		"Infectados:"
+		"es"		"Infectados:"
+	}
+
+	"LevelsLine"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"  {olive}{1}{default}: level {green}{2}"
+		"pt"		"  {olive}{1}{default}: nível {green}{2}"
+		"es"		"  {olive}{1}{default}: nivel {green}{2}"
+	}
+
+	"LevelsLineDefault"
+	{
+		"#format"	"{1:N},{2:d}"
+		"en"		"  {olive}{1}{default}: level {green}{2}{default} (default, not set)"
+		"pt"		"  {olive}{1}{default}: nível {green}{2}{default} (padrão, não definido)"
+		"es"		"  {olive}{1}{default}: nivel {green}{2}{default} (por defecto, no definido)"
+	}
+
+	"LevelsTotals"
+	{
+		"#format"	"{1:d},{2:d}"
+		"en"		"Total: survivors {green}{1}{default} x {green}{2}{default} infected"
+		"pt"		"Total: sobreviventes {green}{1}{default} x {green}{2}{default} infectados"
+		"es"		"Total: supervivientes {green}{1}{default} x {green}{2}{default} infectados"
+	}
+
+	"LevelsReloaded"
+	{
+		"en"		"Levels file reloaded."
+		"pt"		"Arquivo de níveis recarregado."
+		"es"		"Archivo de niveles recargado."
+	}
+}
