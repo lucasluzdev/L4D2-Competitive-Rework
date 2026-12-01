@@ -1,0 +1,17 @@
+"Phrases"
+{
+	"Spawned"
+	{
+		"en"		"{olive}Witch{default} has spawned!"
+		"pt"		"A {olive}Witch{default} apareceu!"
+		"es"		"¡La {olive}Witch{default} apareció!"
+	}
+
+	"SpawnedAt"
+	{
+		"#format"	"{1:d}"
+		"en"		"{olive}Witch{default} has spawned! ({green}{1}%%{default})"
+		"pt"		"A {olive}Witch{default} apareceu! ({green}{1}%%{default})"
+		"es"		"¡La {olive}Witch{default} apareció! ({green}{1}%%{default})"
+	}
+}

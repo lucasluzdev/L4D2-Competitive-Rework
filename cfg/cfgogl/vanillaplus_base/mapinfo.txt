@@ -73,14 +73,6 @@
 				"max"		"100"
 			}
 		}
-		"witch_ban_flow"
-		{
-			"Event"
-			{
-				"min"		"53"
-				"max"		"75"
-			}
-		}
 	}
 	"c1m4_atrium"
 	{
@@ -131,19 +123,6 @@
 				"max"		"100"
 			}
 		}
-		"witch_ban_flow"
-		{
-			"Ladder"
-			{
-				"min"		"54"
-				"max"		"58"
-			}
-			"Start of event"
-			{
-				"min"		"78"
-				"max"		"87"
-			}
-		}
 	}
 	"c2m3_coaster"
 	{
@@ -166,14 +145,6 @@
 				"max"		"75"
 			}
 		}
-		"witch_ban_flow"
-		{
-			"Start of coaster"
-			{
-				"min"		"53"
-				"max"		"70"
-			}
-		}
 	}
 	"c2m4_barns"
 	{
@@ -184,14 +155,6 @@
 		"end_dist"			"250.000000"
 		"max_distance"		"500"
 		"horde_limit"		"150"
-		"witch_ban_flow"
-		{
-			"Event 2nd stage"
-			{
-				"min"		"83"
-				"max"		"100"
-			}
-		}
 		"tank_ban_flow"
 		{
 			"Vanilla+ 1"
@@ -311,14 +274,6 @@
 				"max"		"100"
 			}
 		}
-		"witch_ban_flow"
-		{
-			"Field"
-			{
-				"min"		"77"
-				"max"		"100"
-			}
-		}
 	}
 	"c4m3_sugarmill_b"
 	{
@@ -339,14 +294,6 @@
 			{
 				"min"		"75"
 				"max"		"100"
-			}
-		}
-		"witch_ban_flow"
-		{
-			"Field and elevator"
-			{
-				"min"		"0"
-				"max"		"29"
 			}
 		}
 	}
@@ -430,19 +377,6 @@
 			{
 				"min"		"50"
 				"max"		"70"
-			}
-		}
-		"witch_ban_flow"
-		{
-			"Bus"
-			{
-				"min"		"0"
-				"max"		"29"
-			}
-			"Sewer and early parking lot"
-			{
-				"min"		"52"
-				"max"		"63"
 			}
 		}
 	}
@@ -621,14 +555,6 @@
 				"max"		"100"
 			}
 		}
-		"witch_ban_flow"
-		{
-			"Ladder"
-			{
-				"min"		"84"
-				"max"		"100"
-			}
-		}
 	}
 	"c8m4_interior"
 	{
@@ -734,14 +660,6 @@
 			{
 				"min"		"50"
 				"max"		"100"
-			}
-		}
-		"witch_ban_flow"
-		{
-			"Ladders"
-			{
-				"min"		"29"
-				"max"		"35"
 			}
 		}
 	}
