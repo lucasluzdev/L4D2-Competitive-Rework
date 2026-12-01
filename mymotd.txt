@@ -3,17 +3,55 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <style type="text/css">
-body { margin:0; padding:6px; background:#101010; color:#e6e6e6; font-family:Arial,Helvetica,sans-serif; font-size:13px; }
-.art { display:block; width:100%; max-width:640px; height:auto; border:0; margin:0 auto; }
-.info { max-width:616px; margin:8px auto 0; padding:8px 12px; background:#1b1b1b; border-left:4px solid #b00000; line-height:1.5; }
-.cmd { color:#fff; font-weight:bold; }
+html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#141414; font-family:Arial,Helvetica,sans-serif; }
+#a { position:relative; width:100%; height:100%; color:#ececec; font-size:2.65vh; line-height:1.35;
+     background:#141414 url(data:image/webp;base64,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) no-repeat; background-size:100% 100%; }
+.b { position:absolute; }
+h2 { margin:0 0 0.6vh; color:#c3161c; font-family:Impact,'Arial Black',Arial,sans-serif; font-weight:normal; font-size:4.6vh; letter-spacing:1px; text-shadow:1px 1px 0 #000; }
+ul { margin:0; padding-left:1.4em; }
+li { margin-bottom:0.6vh; }
+.r { background:#8e0b0b; color:#fff; padding:0 4px; }
+.c { color:#fff; font-weight:bold; }
+.f { color:#c3161c; font-family:Impact,'Arial Black',Arial,sans-serif; font-size:3.3vh; letter-spacing:1px; text-shadow:1px 1px 0 #000; }
 </style>
 </head>
 <body>
-<img class="art" src="https://lucasluzdev.github.io/L4D2-Competitive-Rework/motd/saferoom.png" alt="Bem-vindo(a) ao SafeRoom">
-<div class="info">
-<b>REGRAS:</b> respeite os jogadores &middot; sem comportamento t&oacute;xico &middot; cheat ou abuso de bugs = ban &middot; come&ccedil;ou a partida, termine.<br>
-<b>COMANDOS:</b> <span class="cmd">!boss</span> tank/witch &middot; <span class="cmd">!cur</span> progresso &middot; <span class="cmd">!tankbuster</span> armas T1 &middot; <span class="cmd">!passtank</span> &middot; <span class="cmd">!pause</span> &middot; <span class="cmd">!afk</span> espectador
+<div id="a">
+ <div class="b" style="left:6%;top:30%;width:40%">
+  <h2>REGRAS:</h2>
+  <ul>
+   <li>Respeite os jogadores</li>
+   <li>Comportamento t&oacute;xico, discrimina&ccedil;&atilde;o e preconceito <b>n&atilde;o ser&atilde;o tolerados.</b></li>
+   <li>Qualquer tipo de cheat ou abuso de bugs &eacute; <span class="r">ban imediato</span>. Sem mimimi.</li>
+  </ul>
+ </div>
+ <div class="b" style="left:52%;top:30%;width:42%">
+  <h2>VOC&Ecirc; PRECISA SABER:</h2>
+  <ul>
+   <li><b>VOC&Ecirc;</b> foi escolhido no mix, <b>evite o !afk</b></li>
+   <li><span class="r">Sem rage quit</span>. Come&ccedil;ou a partida, termine.</li>
+   <li>A witch tem vida padr&atilde;o.</li>
+   <li>O tank tem 8k de HP (pedras em M2, E e R. Sem haymaker). Melee: 300 por golpe.</li>
+  </ul>
+ </div>
+ <div class="b" style="left:6%;top:63%;width:88%">
+  <h2>COMANDOS:</h2>
+  <table width="100%" cellspacing="0" cellpadding="0"><tr>
+  <td width="50%" valign="top"><ul>
+   <li><span class="c">!afk</span>: vira spec</li>
+   <li><span class="c">!survivors</span> / <span class="c">!infected</span>: entra no time</li>
+   <li><span class="c">!passtank</span> / <span class="c">!pass</span>: passa o tank pra equipe</li>
+   <li><span class="c">!boss</span>: onde tank e witch v&atilde;o nascer</li>
+  </ul></td>
+  <td width="50%" valign="top"><ul>
+   <li><span class="c">!cur</span>: progresso dos sobreviventes</li>
+   <li><span class="c">!tankbuster</span>: armas T1 descarregadas, at&eacute; 3 por mapa</li>
+   <li><span class="c">!pause</span>: pausa o jogo</li>
+   <li><span class="c">!mix</span>: times por capit&atilde;es</li>
+  </ul></td>
+  </tr></table>
+ </div>
+ <div class="b f" style="left:0;width:100%;bottom:4%;text-align:center">** PRIORIDADE PARA MEMBROS DO GRUPO.</div>
 </div>
 </body>
 </html>

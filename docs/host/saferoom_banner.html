@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>SafeRoom (BR)</title>
+<!--
+  Banner do host (myhost.txt / host.txt) do L4D2.
+  A area do jogo tem proporcao ~270x55 (~4,9:1); em 1080p fica ~607x123 px e escala com a resolucao.
+  O logo (340x94, ~3,6:1) ocupa a altura toda, centralizado; as laterais usam a cor das bordas do
+  proprio logo (#161616) com um degrade leve, para nao aparecer emenda.
+  Precisa ser servido por http simples (o navegador do jogo nao abre https).
+-->
+<style type="text/css">
+html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#161616; }
+.wrap { width:100%; height:100%; text-align:center;
+        background:#161616;
+        background:-webkit-linear-gradient(left, #0c0c0c 0%, #161616 22%, #161616 78%, #0c0c0c 100%);
+        background:linear-gradient(to right, #0c0c0c 0%, #161616 22%, #161616 78%, #0c0c0c 100%); }
+img { height:100%; width:auto; max-width:100%; border:0; vertical-align:top; }
+</style>
+</head>
+<body>
+<div class="wrap"><img src="saferoom_logo.png" alt="SafeRoom (BR)"></div>
+</body>
+</html>
