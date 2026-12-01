@@ -1,1 +1,19 @@
-https://lucasluzdev.github.io/L4D2-Competitive-Rework/motd/
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+body { margin:0; padding:6px; background:#101010; color:#e6e6e6; font-family:Arial,Helvetica,sans-serif; font-size:13px; }
+.art { display:block; width:100%; max-width:640px; height:auto; border:0; margin:0 auto; }
+.info { max-width:616px; margin:8px auto 0; padding:8px 12px; background:#1b1b1b; border-left:4px solid #b00000; line-height:1.5; }
+.cmd { color:#fff; font-weight:bold; }
+</style>
+</head>
+<body>
+<img class="art" src="https://lucasluzdev.github.io/L4D2-Competitive-Rework/motd/saferoom.png" alt="Bem-vindo(a) ao SafeRoom">
+<div class="info">
+<b>REGRAS:</b> respeite os jogadores &middot; sem comportamento t&oacute;xico &middot; cheat ou abuso de bugs = ban &middot; come&ccedil;ou a partida, termine.<br>
+<b>COMANDOS:</b> <span class="cmd">!boss</span> tank/witch &middot; <span class="cmd">!cur</span> progresso &middot; <span class="cmd">!tankbuster</span> armas T1 &middot; <span class="cmd">!passtank</span> &middot; <span class="cmd">!pause</span> &middot; <span class="cmd">!afk</span> espectador
+</div>
+</body>
+</html>

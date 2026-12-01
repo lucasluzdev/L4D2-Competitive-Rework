@@ -434,7 +434,16 @@ void StartModeVote(int client, ShuffleMode mode)
 	}
 
 	CPrintToChatAll("%t %t", "Tag", mode == Mode_Shuffle ? "VoteStartedShuffle" : "VoteStartedSort", client);
-	FakeClientCommand(client, "Vote Yes");
+	// voto do autor um instante depois (evita a votacao abrir e fechar no mesmo tick)
+	CreateTimer(0.5, Timer_InitiatorVote, GetClientUserId(client), TIMER_FLAG_NO_MAPCHANGE);
+}
+
+Action Timer_InitiatorVote(Handle timer, int userid)
+{
+	int client = GetClientOfUserId(userid);
+	if (client > 0 && IsClientInGame(client) && g_hVote != null && IsBuiltinVoteInProgress())
+		FakeClientCommand(client, "Vote Yes");
+	return Plugin_Stop;
 }
 
 void VoteActionHandler(Handle vote, BuiltinVoteAction action, int param1, int param2)

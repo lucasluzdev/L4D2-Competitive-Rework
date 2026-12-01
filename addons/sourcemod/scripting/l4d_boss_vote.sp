@@ -220,7 +220,9 @@ Action VoteBossCmd(int client, int args)
 	SetBuiltinVoteInitiator(bv_hVote, client);
 	SetBuiltinVoteResultCallback(bv_hVote, BossVoteResultHandler);
 	DisplayBuiltinVote(bv_hVote, iPlayers, iNumPlayers, 20);
-	FakeClientCommand(client, "Vote Yes");
+	// Voto do autor um instante depois: com um unico votante a votacao terminava
+	// no mesmo tick em que abriu e o painel ficava preso na tela dos clientes.
+	CreateTimer(0.5, Timer_InitiatorVote, GetClientUserId(client), TIMER_FLAG_NO_MAPCHANGE);
 
 	return Plugin_Handled;
 }
@@ -281,8 +283,18 @@ void BossVoteResultHandler(Handle vote, int num_votes, int num_clients, const in
 					DisplayBuiltinVotePass(vote, buffer);
 				}
 				
-				SetWitchPercent(bv_iWitch);
+				// Tank primeiro: SetWitchPercent valida a witch contra a faixa que ela
+				// precisa evitar ao redor do tank. Com a ordem invertida, a witch era
+				// recusada (sem aviso) quando caia perto do tank ANTIGO.
 				SetTankPercent(bv_iTank);
+				if (bv_bWitch && !SetWitchPercent(bv_iWitch))
+				{
+					CPrintToChatAll("%t %t", "Tag", "WitchBanned");
+				}
+				else if (!bv_bWitch)
+				{
+					SetWitchPercent(bv_iWitch);
+				}
 				
 				if (bv_iWitch == 0)
 				{
@@ -478,4 +490,14 @@ Action ForceWitchCommand(int client, int args)
 	Call_Finish();
 
 	return Plugin_Handled;
+}
+
+Action Timer_InitiatorVote(Handle timer, int userid)
+{
+	int client = GetClientOfUserId(userid);
+	if (client > 0 && IsClientInGame(client) && IsBuiltinVoteInProgress())
+	{
+		FakeClientCommand(client, "Vote Yes");
+	}
+	return Plugin_Stop;
 }
