@@ -17,7 +17,7 @@
 public Plugin myinfo = {
 	name = "Tank and Witch ifier!",
 	author = "CanadaRox, Sir, devilesk, Derpduck, Forgetest",
-	version = "2.4.1",
+	version = "2.5.0-vann09",
 	description = "Sets a tank spawn and has the option to remove the witch spawn point on every map",
 	url = "https://github.com/devilesk/rl4d2l-plugins"
 };
@@ -39,7 +39,13 @@ ConVar
 	g_hCvarDebug = null,
 	g_hCvarTankCanSpawn = null,
 	g_hCvarWitchCanSpawn = null,
-	g_hCvarWitchAvoidTank = null;
+	g_hCvarWitchAvoidTank = null,
+	g_hCvarWitchGapMin = null,
+	g_hCvarWitchGapMax = null;
+
+// Flows validos da witch SEM a regra do tank (versus_boss_flow_min/max + witch_ban_flow).
+// A regra do tank e aplicada por cima em RebuildWitchFlows() sempre que o tank muda.
+bool g_bBaseWitchFlow[101];
 	
 char
 	g_sCurrentMap[64];
@@ -71,6 +77,8 @@ public void OnPluginStart() {
 	g_hCvarTankCanSpawn = CreateConVar("sm_tank_can_spawn", "1", "Tank and Witch ifier enables tanks to spawn", FCVAR_NOTIFY, true, 0.0, true, 1.0);
 	g_hCvarWitchCanSpawn = CreateConVar("sm_witch_can_spawn", "1", "Tank and Witch ifier enables witches to spawn", FCVAR_NOTIFY, true, 0.0, true, 1.0);
 	g_hCvarWitchAvoidTank = CreateConVar("sm_witch_avoid_tank_spawn", "20", "Minimum flow amount witches should avoid tank spawns by, by half the value given on either side of the tank spawn", FCVAR_NOTIFY, true, 0.0, true, 100.0);
+	g_hCvarWitchGapMin = CreateConVar("sm_witch_tank_gap_min", "0", "Minimum distance (flow %) between witch and tank. With sm_witch_tank_gap_max > 0 this replaces sm_witch_avoid_tank_spawn.", FCVAR_NOTIFY, true, 0.0, true, 100.0);
+	g_hCvarWitchGapMax = CreateConVar("sm_witch_tank_gap_max", "0", "Maximum distance (flow %) between witch and tank (0 = no maximum, use sm_witch_avoid_tank_spawn). If the map has no flow inside the gap, falls back to only the minimum, then to any valid flow.", FCVAR_NOTIFY, true, 0.0, true, 100.0);
 
 	g_hVsBossBuffer = FindConVar("versus_boss_buffer");
 	g_hVsBossFlowMax = FindConVar("versus_boss_flow_max");
@@ -217,16 +225,15 @@ Action AdjustBossFlow(Handle timer) {
 		}
 		delete kv;
 		
-		if (GetTankAvoidInterval(interval))
-		{
-			PrintDebug("[AdjustBossFlow] tank avoid (%i, %i)", interval[0], interval[1]);
-			if (IsValidInterval(interval)) hBannedFlows.PushArray(interval);
-		}
-		
 		MergeIntervals(hBannedFlows);
-		MakeComplementaryIntervals(hBannedFlows, hValidWitchFlows);
-		
+		ArrayList hBaseFlows = new ArrayList(2);
+		MakeComplementaryIntervals(hBannedFlows, hBaseFlows);
+		IntervalsToMask(hBaseFlows, g_bBaseWitchFlow);
+		delete hBaseFlows;
 		delete hBannedFlows;
+		
+		// regra do tank (distancia minima/maxima) por cima dos flows base
+		RebuildWitchFlows(GetCurrentTankPercent());
 		
 		// check each array index to see if it is within a ban range
 		int iValidSpawnTotal = hValidWitchFlows.Length;
@@ -241,6 +248,7 @@ Action AdjustBossFlow(Handle timer) {
 		}
 	}
 	else {
+		for (int i = 0; i <= 100; i++) g_bBaseWitchFlow[i] = false;
 		SetWitchPercent(0);
 		PrintDebug("[AdjustBossFlow] Static witch map or witch not enabled. Flow witch disabled.");
 	}
@@ -255,77 +263,113 @@ Action AdjustBossFlow(Handle timer) {
 // ======================================
 
 // Must be called before tank flow is changed
+// (reescrita: a versao original nao limpava hValidWitchFlows nem ordenava os intervalos,
+//  entao a nova area proibida ao redor do tank era ignorada apos !reroll / !voteboss)
 void DynamicAdjustWitchFlow(int iNewTankFlow) {
 	if (g_hCvarWitchCanSpawn.BoolValue == false) return;
-		
-	int interval[2];
-	if (!GetTankAvoidInterval(interval)) return;
-	if (!IsValidInterval(interval)) return;
+	if (IsStaticWitchMap(g_sCurrentMap)) return;
 	
-	// Restore the avoidance flow
-	hValidWitchFlows.PushArray(interval);
-	MergeIntervals(hValidWitchFlows);
+	RebuildWitchFlows(iNewTankFlow);
 	
-	// Convert valid flows into banned flows
-	ArrayList hBannedFlows = new ArrayList(2);
-	MakeComplementaryIntervals(hValidWitchFlows, hBannedFlows);
-	
-	// New avoidance flow
-	interval[0] = RoundToFloor(iNewTankFlow - (g_hCvarWitchAvoidTank.FloatValue / 2));
-	interval[1] = RoundToCeil(iNewTankFlow + (g_hCvarWitchAvoidTank.FloatValue / 2));
-	PrintDebug("[DynamicAdjustWitchFlow] new tank avoid (%i, %i)", interval[0], interval[1]);
-	if (IsValidInterval(interval)) hBannedFlows.PushArray(interval);
-	
-	// Convert it back
-	MakeComplementaryIntervals(hBannedFlows, hValidWitchFlows);
-	
-	// You're done here
-	delete hBannedFlows;
-	
-	// Sanity checks
 	int iValidSpawnTotal = hValidWitchFlows.Length;
 	if (iValidSpawnTotal == 0) {
 		SetWitchPercent(0);
 		PrintDebug("[DynamicAdjustWitchFlow] Ban range covers entire flow range. Flow witch disabled.");
+		return;
 	}
-	else {
-		// Check if old witch flow is banned this time
-		int iWitchFlow = RoundFloat(L4D2Direct_GetVSWitchFlowPercent(0) * 100);
-		if (interval[0] <= iWitchFlow <= interval[1]) {
-			// Change it next to the borders first
-			if (
-				!IsWitchPercentValid((iWitchFlow = interval[1] + 1))
-				&& !IsWitchPercentValid((iWitchFlow = interval[0] - 1))
-			) {
-				// Move onto a random flow otherwise
-				iWitchFlow = GetRandomIntervalNum(hValidWitchFlows);
-			}
-			
-			// Just do it
-			PrintDebug("[DynamicAdjustWitchFlow] iWitchFlow: %i. iValidSpawnTotal: %i", iWitchFlow, iValidSpawnTotal);
-			SetWitchPercent(iWitchFlow);
-		}
+	
+	// Witch atual ficou fora das regras com o tank novo? Sorteia outra.
+	int iWitchFlow = RoundFloat(L4D2Direct_GetVSWitchFlowPercent(0) * 100);
+	if (!L4D2Direct_GetVSWitchToSpawnThisRound(0) || !IsWitchPercentValid(iWitchFlow)) {
+		iWitchFlow = GetRandomIntervalNum(hValidWitchFlows);
+		PrintDebug("[DynamicAdjustWitchFlow] iWitchFlow: %i. iValidSpawnTotal: %i", iWitchFlow, iValidSpawnTotal);
+		SetWitchPercent(iWitchFlow);
 	}
 }
 
 // ======================================
-// Tank Avoid Flow
+// Witch x Tank distance
 // ======================================
 
-bool GetTankAvoidInterval(int interval[2]) {
-	if (g_hCvarWitchAvoidTank.FloatValue == 0.0) {
-		return false;
+int GetCurrentTankPercent() {
+	if (!L4D2Direct_GetVSTankToSpawnThisRound(0)) return 0;
+	return RoundFloat(L4D2Direct_GetVSTankFlowPercent(0) * 100);
+}
+
+// hValidWitchFlows = flows base da witch + regra de distancia do tank.
+//  - gap_max > 0: witch entre gap_min e gap_max do tank (antes ou depois). Se o mapa nao
+//    tiver nenhum flow nessa faixa (ex.: finales curtos), usa so a distancia minima;
+//    se nem isso couber, usa qualquer flow base.
+//  - gap_max = 0: comportamento original (sm_witch_avoid_tank_spawn, metade de cada lado).
+void RebuildWitchFlows(int tank) {
+	bool mask[101];
+	int gapMin = g_hCvarWitchGapMin.IntValue, gapMax = g_hCvarWitchGapMax.IntValue;
+	int count = 0;
+	
+	if (tank <= 0) {
+		count = CopyMask(g_bBaseWitchFlow, mask);
+	}
+	else if (gapMax > 0) {
+		for (int f = 1; f <= 100; f++) {
+			int d = f > tank ? f - tank : tank - f;
+			mask[f] = g_bBaseWitchFlow[f] && d >= gapMin && d <= gapMax;
+			if (mask[f]) count++;
+		}
+		if (count == 0) {
+			for (int f = 1; f <= 100; f++) {
+				int d = f > tank ? f - tank : tank - f;
+				mask[f] = g_bBaseWitchFlow[f] && d >= gapMin;
+				if (mask[f]) count++;
+			}
+			PrintDebug("[RebuildWitchFlows] no flow inside gap (%i-%i) from tank %i; using min gap only (%i flows)", gapMin, gapMax, tank, count);
+		}
+		if (count == 0) {
+			count = CopyMask(g_bBaseWitchFlow, mask);
+			PrintDebug("[RebuildWitchFlows] no flow outside min gap; using base flows (%i flows)", count);
+		}
+	}
+	else {
+		float half = g_hCvarWitchAvoidTank.FloatValue / 2;
+		int lo = RoundToFloor(tank - half), hi = RoundToCeil(tank + half);
+		for (int f = 1; f <= 100; f++) {
+			mask[f] = g_bBaseWitchFlow[f] && (half == 0.0 || f < lo || f > hi);
+		}
 	}
 	
-	float flow = L4D2Direct_GetVSTankFlowPercent(0);
-	if (flow == 0.0) {
-		return false;
+	MaskToIntervals(mask, hValidWitchFlows);
+}
+
+int CopyMask(const bool[] src, bool[] dst) {
+	int count = 0;
+	for (int f = 0; f <= 100; f++) {
+		dst[f] = (f > 0) && src[f];
+		if (dst[f]) count++;
 	}
-	
-	interval[0] = RoundToFloor((flow * 100) - (g_hCvarWitchAvoidTank.FloatValue / 2));
-	interval[1] = RoundToCeil((flow * 100) + (g_hCvarWitchAvoidTank.FloatValue / 2));
-	
-	return true;
+	return count;
+}
+
+void IntervalsToMask(ArrayList list, bool[] mask) {
+	for (int f = 0; f <= 100; f++) mask[f] = false;
+	int size = list.Length;
+	for (int i = 0; i < size; i++) {
+		int lo = list.Get(i, 0), hi = list.Get(i, 1);
+		for (int f = lo; f <= hi; f++) {
+			if (0 < f <= 100) mask[f] = true;
+		}
+	}
+}
+
+void MaskToIntervals(const bool[] mask, ArrayList dest) {
+	dest.Clear();
+	int intv[2];
+	int f = 1;
+	while (f <= 100) {
+		if (!mask[f]) { f++; continue; }
+		intv[0] = f;
+		while (f <= 100 && mask[f]) f++;
+		intv[1] = f - 1;
+		dest.PushArray(intv);
+	}
 }
 
 // ======================================
@@ -522,34 +566,18 @@ int Native_IsWitchPercentValid(Handle plugin, int numParams) {
 	bool ignoreBlock = GetNativeCell(2);
 	
 	if (ignoreBlock) {
-		ArrayList p_hValidFlows = hValidWitchFlows.Clone(), p_hTemp = hValidWitchFlows;
-		
-		int interval[2];
-		if (GetTankAvoidInterval(interval) && IsValidInterval(interval)) {
-			// Restore the avoidance flow
-			p_hValidFlows.PushArray(interval);
-			MergeIntervals(p_hValidFlows);
-			hValidWitchFlows = p_hValidFlows;
-		}
-		
-		bool result = IsWitchPercentValid(flow);
-		
-		hValidWitchFlows = p_hTemp;
-		delete p_hValidFlows;
-		
-		return result;
+		// ignora so a regra do tank: vale o flow base (min/max + witch_ban_flow)
+		return flow == 0 || (0 < flow <= 100 && g_bBaseWitchFlow[flow]);
 	} else {
 		return IsWitchPercentValid(flow);
 	}
 }
 
 int Native_IsWitchPercentBlockedForTank(Handle plugin, int numParams) {
-	int interval[2];
-	if (GetTankAvoidInterval(interval) && IsValidInterval(interval)) {
-		int flow = GetNativeCell(1);
-		return (interval[0] <= flow <= interval[1]);
-	}
-	return false;
+	// bloqueado so por causa do tank: valido no base, invalido com a regra do tank
+	int flow = GetNativeCell(1);
+	if (!(0 < flow <= 100)) return false;
+	return g_bBaseWitchFlow[flow] && !IsWitchPercentValid(flow);
 }
 
 int Native_SetTankPercent(Handle plugin, int numParams) {
