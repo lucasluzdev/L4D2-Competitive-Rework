@@ -5,6 +5,10 @@
  *    "writeip" / "writeid", e o server.cfg faz isso so no boot. Um ban feito depois
  *    (RCON hacking com sv_rcon_banpenalty 0, ou "banid" no console) seria perdido no restart.
  *    Este plugin roda writeip + writeid a cada mapa e a cada l4d2_ban_guard_save_interval s.
+ *    IMPORTANTE: so grava depois do server.cfg ter rodado (OnConfigsExecuted). No boot o
+ *    OnMapStart roda ANTES do server.cfg, com a lista de bans ainda vazia na memoria; gravar
+ *    nesse momento apagava o banned_user.cfg / banned_ip.cfg (bug da versao 1.0/1.1).
+ *    Antes de cada gravacao, faz uma copia diaria dos arquivos em data/ban_backup/.
  *
  * 2) Ban pela conta, nao pelo texto: STEAM_0:Y:Z e STEAM_1:Y:Z sao a MESMA conta
  *    (o primeiro digito e so o "universo"). A conta e o numero Z*2 + Y. Este plugin le os
@@ -21,9 +25,10 @@
 
 #include <sourcemod>
 
-#define PLUGIN_VERSION "1.1"
+#define PLUGIN_VERSION "1.2"
 
 ConVar g_cvSaveInterval;
+bool g_bConfigsExecuted;
 Handle g_hSaveTimer;
 StringMap g_hBannedAccounts;
 char g_sHistoryPath[PLATFORM_MAX_PATH];
@@ -71,7 +76,19 @@ void StartSaveTimer()
 
 public void OnMapStart()
 {
+	// nao grava aqui: no boot o server.cfg (exec banned_*.cfg) ainda nao rodou
+	g_bConfigsExecuted = false;
+}
+
+public void OnConfigsExecuted()
+{
+	g_bConfigsExecuted = true;
 	SaveBans();
+}
+
+public void OnMapEnd()
+{
+	g_bConfigsExecuted = false;
 }
 
 Action Timer_Save(Handle timer)
@@ -82,6 +99,11 @@ Action Timer_Save(Handle timer)
 
 void SaveBans()
 {
+	if (!g_bConfigsExecuted)
+		return;
+
+	BackupFile("banned_user.cfg");
+	BackupFile("banned_ip.cfg");
 	ServerCommand("writeip; writeid");
 	// o writeid roda no proximo frame; le o arquivo atualizado logo depois
 	CreateTimer(1.0, Timer_Reload, _, TIMER_FLAG_NO_MAPCHANGE);
@@ -91,6 +113,37 @@ Action Timer_Reload(Handle timer)
 {
 	LoadBannedAccounts();
 	return Plugin_Stop;
+}
+
+// Copia diaria (uma por dia, a primeira do dia) em addons/sourcemod/data/ban_backup/.
+// So copia arquivo com conteudo, para nunca trocar um backup bom por um vazio.
+void BackupFile(const char[] name)
+{
+	char src[PLATFORM_MAX_PATH], dir[PLATFORM_MAX_PATH], dst[PLATFORM_MAX_PATH], date[16];
+	FormatEx(src, sizeof(src), "cfg/%s", name);
+	if (!FileExists(src) || FileSize(src) <= 0)
+		return;
+
+	BuildPath(Path_SM, dir, sizeof(dir), "data/ban_backup");
+	if (!DirExists(dir))
+		CreateDirectory(dir, 511);
+
+	FormatTime(date, sizeof(date), "%Y%m%d");
+	FormatEx(dst, sizeof(dst), "%s/%s.%s", dir, name, date);
+	if (FileExists(dst))
+		return;
+
+	File fIn = OpenFile(src, "rb");
+	File out = OpenFile(dst, "wb");
+	if (fIn != null && out != null)
+	{
+		int buf[512];
+		int n;
+		while ((n = fIn.Read(buf, sizeof(buf), 1)) > 0)
+			out.Write(buf, n, 1);
+	}
+	delete fIn;
+	delete out;
 }
 
 Action Cmd_Reload(int client, int args)
