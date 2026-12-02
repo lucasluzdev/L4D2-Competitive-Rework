@@ -490,6 +490,31 @@ def check_compile():
         shutil.rmtree(tmp, ignore_errors=True)
     report("compile", "OK", f"{ok}/{len(wanted)} plugins compilaram")
 
+# Modos que usam o mapinfo do vanilla+ base. Sao COPIAS (nao symlinks): o servidor de
+# producao pode ser Windows ou receber os arquivos por zip/FTP, e um symlink vira um texto
+# de uma linha -> o confogl nao carrega o mapinfo e as faixas de tank/witch somem.
+MAPINFO_COPIES = ["vanillaplus", "vanillaplus_map", "vanillaplus_si", "vanillaplus_t2",
+                  "vanillaplus_t2_map", "t1kits", "t1kits_map"]
+
+
+def check_links():
+    n = 0
+    for base in (CFG, os.path.join(ROOT, "addons")):
+        for d, dirs, fs in os.walk(base):
+            for f in fs + dirs:
+                p = os.path.join(d, f)
+                if os.path.islink(p):
+                    report("links", "FAIL", f"{rel(p)} e um symlink; use uma copia real (symlink quebra no Windows/zip/FTP)")
+                n += 1
+    src = os.path.join(CFG, "cfgogl", "vanillaplus_base", "mapinfo.txt")
+    want = open(src, "rb").read()
+    for m in MAPINFO_COPIES:
+        p = os.path.join(CFG, "cfgogl", m, "mapinfo.txt")
+        if not os.path.isfile(p) or open(p, "rb").read() != want:
+            report("links", "FAIL", f"{rel(p)} diferente de vanillaplus_base/mapinfo.txt "
+                   f"(rode: for m in {' '.join(MAPINFO_COPIES)}; do cp cfg/cfgogl/vanillaplus_base/mapinfo.txt cfg/cfgogl/$m/; done)")
+    report("links", "OK", f"sem symlinks; {len(MAPINFO_COPIES)} copias do mapinfo iguais ao vanillaplus_base")
+
 
 CHECKS = {
     "plugins": check_plugins,
@@ -498,6 +523,7 @@ CHECKS = {
     "overlap": check_overlap,
     "ranges": check_ranges,
     "stripper": check_stripper,
+    "links": check_links,
     "compile": check_compile,
 }
 
